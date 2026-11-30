@@ -1,4 +1,7 @@
 
+await new Promise((resolve) => setTimeout(resolve, 1000));
+
+
 type WeatherData = {
   current: {
     temperature_2m: number;

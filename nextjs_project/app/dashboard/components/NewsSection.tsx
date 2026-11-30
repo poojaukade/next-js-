@@ -1,4 +1,8 @@
 
+
+
+
+
 type Story = {
   id: number;
   title: string;
@@ -8,6 +12,12 @@ type Story = {
 };
 
 export default async function NewsSection() {
+  // Randomly fail 50% of the time
+//   const shouldFail = Math.random() < 0.5;
+//  console.log("NewsSection retry check:", shouldFail);
+//   if (shouldFail) {
+//     throw new Error("Random NewsSection failure!");
+//   }
   // Step 1: Get the story IDs
   const idsResponse = await fetch(
     "https://hacker-news.firebaseio.com/v0/topstories.json"

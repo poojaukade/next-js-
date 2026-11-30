@@ -12,6 +12,23 @@ type ArticlePageProps = {
   }>;
 };
 
+
+
+// export async function generateStaticParams() {
+//   const response = await fetch("https://dummyjson.com/posts");
+
+//   if (!response.ok) {
+//     throw new Error("Failed to fetch articles for static params");
+//   }
+
+//   const data: { posts: { id: number }[] } = await response.json();
+
+//   return data.posts.slice(0, 5).map((post) => ({
+//     id: String(post.id),
+//   }));
+// }
+
+
 export default async function ArticlePage({
   params,
 }: ArticlePageProps) {

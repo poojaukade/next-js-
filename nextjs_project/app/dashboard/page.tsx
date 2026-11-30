@@ -1,58 +1,56 @@
+
+
+
+import { Suspense } from "react";
 import WeatherSection from "./components/WeatherSection";
 import NewsSection from "./components/NewsSection";
 import ArticlesSection from "./components/ArticlesSection";
-import { Suspense } from "react";
-
+import Skeleton from "./components/Skeleton";
+import CachedArticles from "./components/CachedArticles";
 
 export default function DashboardPage() {
-    return (
-        <main className="p-8 space-y-8">
-            <header>
-                <h1 className="text-3xl font-bold">
-                    News & Weather Dashboard
-                </h1>
+  //  new Promise((resolve) => setTimeout(resolve, 8000));
+  return (
+    <main className="p-8 space-y-8">
+      <header>
+        <h1 className="text-3xl font-bold">
+          News & Weather Dashboard
+        </h1>
 
-                <p className="text-gray-500 mt-2">
-                    Your daily information overview
-                </p>
-            </header>
+        <p className="text-gray-500 mt-2">
+          Your daily information overview
+        </p>
+      </header>
 
-            <section>
-                <h2 className="text-xl font-semibold mb-4">
-                    Weather
-                </h2>
+      <section>
+        <h2 className="text-xl font-semibold mb-4">Weather</h2>
 
-                <Suspense fallback={<p>Loading Pune weather...</p>}>
-                    <WeatherSection />
-                </Suspense>
-            </section>
+        <Suspense fallback={<Skeleton rows={3} />}>
+          <WeatherSection />
+        </Suspense>
+      </section>
 
-            <section>
-                <h2 className="text-xl font-semibold mb-4">
-                    Latest Stories
-                </h2>
+      <section>
+        <h2 className="text-xl font-semibold mb-4">Latest Stories</h2>
 
-                <Suspense fallback={<p>Loading latest stories...</p>}>
-                    <NewsSection />
-                </Suspense>
-            </section>
+        <Suspense fallback={<Skeleton rows={4} />}>
+          <NewsSection />
+        </Suspense>
+      </section>
 
-            <section>
-                <h2 className="text-xl font-semibold mb-4">
-                    Latest Stories
-                </h2>
-                <div className="border rounded-lg p-6">
-                    News section will appear here.
-                </div>
-            </section>
+      <section>
+        <h2 className="text-xl font-semibold mb-4">Latest Articles</h2>
 
-           <section>
-  <h2 className="text-xl font-semibold mb-4">Latest Articles</h2>
+        <Suspense fallback={<Skeleton rows={5} />}>
+          <ArticlesSection />
+        </Suspense>
+      </section>
 
-  <Suspense fallback={<p>Loading latest articles...</p>}>
-    <ArticlesSection />
+      <section>
+  <Suspense fallback={<Skeleton rows={4} />}>
+    <CachedArticles />
   </Suspense>
 </section>
-        </main>
-    );
+    </main>
+  );
 }
