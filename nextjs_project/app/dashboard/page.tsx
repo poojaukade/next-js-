@@ -1,6 +1,4 @@
 
-
-
 import { Suspense } from "react";
 import WeatherSection from "./components/WeatherSection";
 import NewsSection from "./components/NewsSection";
