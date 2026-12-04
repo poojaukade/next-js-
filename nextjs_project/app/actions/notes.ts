@@ -2,7 +2,7 @@
 "use server";
 
 import { z } from "zod";
-
+import type { ActionState } from "@/types/note-action";
 import { createNote as saveNote } from "@/lib/notes";
 
 const noteSchema = z.object({
@@ -10,19 +10,7 @@ const noteSchema = z.object({
   description: z.string().trim().min(5, "Description must contain at least 5 characters").max(500, "Description cannot exceed 500 characters"),
 });
 
-type ActionState = {
-  success: boolean;
-  message: string;
-  errors?: {
-    title?: string[];
-    description?: string[];
-  };
-};
 
-export const initialState: ActionState = {
-  success: false,
-  message: "",
-};
 
 export async function createNoteAction(
   _previousState: ActionState,
