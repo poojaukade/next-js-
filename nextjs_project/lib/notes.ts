@@ -11,10 +11,12 @@ const filePath = path.join(process.cwd(), "data", "notes.json");
 
 async function readNotes(): Promise<Note[]> {
   try {
+    console.log("Reading notes from:", filePath);
     const fileContent = await readFile(filePath, "utf-8");
 
     return JSON.parse(fileContent) as Note[];
   } catch (error) {
+    console.error("Error reading notes:", error);
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
       return [];
     }
