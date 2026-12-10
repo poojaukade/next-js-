@@ -2,23 +2,42 @@
 "use client";
 
 import { useState } from "react";
+import { submitContactMessage } from "./actions";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [responseMessage, setResponseMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setResponseMessage("");
 
-    setName("");
-    setEmail("");
-    setMessage("");
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      const result = await submitContactMessage(formData);
+    console.log("Contact submission result:", result);
+      setResponseMessage(result.message);
+      setIsSuccess(result.success);
+
+      if (result.success) {
+        setName("");
+        setEmail("");
+        setMessage("");
+      }
+    } catch {
+      setResponseMessage("Something went wrong. Please try again.");
+      setIsSuccess(false);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
-
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
@@ -27,6 +46,7 @@ export default function ContactForm() {
         </label>
         <input
           type="text"
+          name="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Enter your name"
@@ -41,6 +61,7 @@ export default function ContactForm() {
         </label>
         <input
           type="email"
+          name="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
@@ -55,6 +76,7 @@ export default function ContactForm() {
         </label>
         <textarea
           value={message}
+          name="message"
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Write your message..."
           rows={5}
@@ -64,17 +86,17 @@ export default function ContactForm() {
       </div>
 
       <button
-        type="submit"
-        className="rounded-full bg-purple-600 px-8 py-3 font-medium text-white hover:bg-purple-700"
-      >
-        Send Message
-      </button>
-
-      {submitted && (
-        <p className="text-sm text-green-600">
-          Your message has been submitted successfully!
-        </p>
-      )}
+  type="submit"
+  disabled={isSubmitting}
+  className="rounded-full bg-purple-600 px-8 py-3 font-medium text-white hover:bg-purple-700 disabled:opacity-50"
+>
+  {isSubmitting ? "Sending..." : "Send Message"}
+</button>
+{responseMessage && (
+  <p className={isSuccess ? "text-sm text-green-600" : "text-sm text-red-600"}>
+    {responseMessage}
+  </p>
+)}
     </form>
   );
 }
