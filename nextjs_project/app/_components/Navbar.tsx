@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import CartCount from "./cart/CartCount";
-
+import LogoutButton from "@/app/_components/LogoutButton";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
@@ -58,6 +58,7 @@ export default function Navbar() {
           Let's Talk
         </Link>
 <CartCount />
+<LogoutButton />
       </nav>
     </header>
   );
