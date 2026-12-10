@@ -3,12 +3,13 @@
 
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
-
+import { useRouter } from "next/navigation";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
+  const router = useRouter();
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setMessage("");
@@ -22,7 +23,8 @@ export default function LoginPage() {
       setMessage(error.message ?? "Login failed");
       return;
     }
-
+router.push("/");
+router.refresh();
     setMessage("Login successful!");
   }
 

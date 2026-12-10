@@ -1,7 +1,20 @@
 
 import Link from "next/link";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
-export default function Home() {
+export default async function Home() {
+  // Get the current user's session
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  // Redirect if the user is not logged in
+  if (!session) {
+    redirect("/login");
+  }
+
   return (
     <section className="mx-auto grid min-h-[75vh] max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2">
 
@@ -26,7 +39,6 @@ export default function Home() {
 
         {/* Action Buttons */}
         <div className="mt-8 flex flex-wrap gap-4">
-
           <Link
             href="/projects"
             className="rounded-full bg-purple-600 px-7 py-3 font-medium text-white transition hover:bg-purple-700"
@@ -40,7 +52,6 @@ export default function Home() {
           >
             Contact Me
           </Link>
-
         </div>
       </div>
 

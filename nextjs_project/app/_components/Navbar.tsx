@@ -11,6 +11,8 @@ const navLinks = [
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
   { name: "Products", href: "/products" },
+   { name: "Notes", href: "/notes" },
+    { name: "NewNotes", href: "/notes/new" },
 ];
 
 export default function Navbar() {
